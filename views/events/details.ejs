@@ -1,0 +1,72 @@
+<%- include('../partials/header') %>
+
+<div class="page-container event-detail-page">
+  <div class="event-detail-card">
+    <% if (event.coverImageUrl) { %>
+      <div class="event-detail-cover" style="background-image: url('<%= event.coverImageUrl %>');"></div>
+    <% } %>
+
+    <div class="event-detail-body">
+      <h1 class="event-detail-title"><%= event.title %></h1>
+
+      <!-- Meta info: date/time, location, organizer -->
+      <div class="event-detail-meta">
+        <p>
+          <strong>Date & Time:</strong>
+          <span><%= event.dateTime.toLocaleString() %></span>
+        </p>
+        <p>
+          <strong>Location:</strong>
+          <span><%= event.location %></span>
+        </p>
+
+        <% if (event.createdBy) { %>
+          <p>
+            <strong>Organized by:</strong>
+            <span><%= event.createdBy.username || 'Organizer' %></span>
+          </p>
+        <% } %>
+
+        <p>
+          <strong>Max participants:</strong>
+          <span><%= event.maxParticipants %></span>
+        </p>
+      </div>
+
+      <!-- Tags -->
+      <% if (event.tags && event.tags.length > 0) { %>
+        <div class="event-detail-tags">
+          <% event.tags.forEach(function(t) { %>
+            <span class="tag-pill"><%= t %></span>
+          <% }) %>
+        </div>
+      <% } %>
+
+      <!-- Description -->
+      <div class="event-detail-description">
+        <h2>About this event</h2>
+        <p><%= event.description %></p>
+      </div>
+
+      <!-- Actions -->
+      <div class="event-detail-actions">
+
+	  <% if (currentUser && currentUser.role === 'student') { %>
+	    <button class="btn-primary detail-main-btn">Register</button>
+	    <button class="btn-link btn-link-secondary">Cancel Registration</button>
+	  <% } %>
+
+	  <% if (currentUser && currentUser.role === 'admin') { %>
+	    <a href="/events/<%= event._id %>/edit" class="btn-primary small">Edit Event</a>
+	    <a href="/events/<%= event._id %>/delete" class="btn-link small">Delete Event</a>
+	  <% } %>
+
+	  <a href="/events" class="btn-link btn-link-secondary">Back to events</a>
+	  <a href="/home" class="btn-link">Home</a>
+	</div>
+
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

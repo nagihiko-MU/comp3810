@@ -1,0 +1,48 @@
+<%- include('partials/header') %>
+
+<div class="home-container">
+  <!-- Banner / carousel section -->
+  <section class="home-section">
+    <h1 class="home-title">Campus EventHub</h1>
+    <p class="home-subtitle">Discover events, join clubs, and stay updated.</p>
+
+    <div class="banner-grid">
+      <% banners.forEach(function(banner) { %>
+        <div class="banner-card">
+          <h2><%= banner.title %></h2>
+          <p><%= banner.subtitle %></p>
+        </div>
+      <% }) %>
+    </div>
+  </section>
+
+  <!-- Recommended events -->
+  <section class="home-section">
+    <h2 class="home-section-title">Recommended events</h2>
+    <div class="event-grid">
+      <% recommendedEvents.forEach(function(ev) { %>
+        <div class="event-card">
+          <h3><%= ev.title %></h3>
+          <p class="event-meta"><%= ev.time %> · <%= ev.location %></p>
+        </div>
+      <% }) %>
+    </div>
+  </section>
+
+  <!-- Announcements -->
+  <section class="home-section">
+    <h2 class="home-section-title">Announcements</h2>
+    <ul class="announcement-list">
+      <% announcements.forEach(function(msg) { %>
+        <li><%= msg %></li>
+      <% }) %>
+    </ul>
+  </section>
+
+  <div class="home-actions">
+    <a href="/events" class="btn-link">Go to events list</a>
+    <a href="/logout" class="btn-link btn-link-secondary">Logout</a>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

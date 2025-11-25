@@ -1,0 +1,95 @@
+<%- include('../partials/header') %>
+
+<div class="page-container">
+  <h1>Campus Events</h1>
+
+  <!-- Filter and search bar -->
+  <form method="get" action="/events" class="event-filter-bar">
+  <div class="filter-group">
+    <label for="q">Keyword</label>
+    <input id="q" name="q" type="text" value="<%= query.q %>" placeholder="Search events" />
+    <% if (currentUser && currentUser.role === 'admin') { %>
+    <a href="/events/new" class="btn-primary small">Create New Event</a>
+  <% } %>
+  </div>
+
+  <div class="filter-group">
+    <label for="tag">Tag</label>
+    <select id="tag" name="tag">
+      <option value="all" <%= query.tag === 'all' ? 'selected' : '' %>>All</option>
+      <option value="workshop" <%= query.tag === 'workshop' ? 'selected' : '' %>>Workshop</option>
+      <option value="music" <%= query.tag === 'music' ? 'selected' : '' %>>Music</option>
+      <option value="sport" <%= query.tag === 'sport' ? 'selected' : '' %>>Sport</option>
+      <option value="sharing" <%= query.tag === 'sharing' ? 'selected' : '' %>>Sharing</option>
+    </select>
+  </div>
+
+  <div class="filter-button-wrapper">
+    <button type="submit" class="btn-primary small search-btn">Search</button>
+  </div>
+</form>
+	<!-- Search History -->
+	<% if (searchHistory && searchHistory.length > 0) { %>
+	  <div class="search-history">
+	    <span class="history-label">Recent searches:</span>
+	    <% searchHistory.forEach(h => { %>
+	      <a href="/events?q=<%= h %>" class="history-chip"><%= h %></a>
+	    <% }) %>
+	  </div>
+	<% } %>
+
+	<!-- Hot Searches -->
+	<% if (hotTags && hotTags.length > 0) { %>
+	  <div class="hot-tags">
+	    <span class="hot-label">Hot tags:</span>
+	    <% hotTags.forEach(t => { %>
+	      <a href="/events?tag=<%= t %>" class="hot-chip"><%= t %></a>
+	    <% }) %>
+	  </div>
+	<% } %>
+
+
+  <!-- Event list -->
+  <% if (!events || events.length === 0) { %>
+    <p>No events found.</p>
+  <% } else { %>
+    <div class="event-grid">
+      <% events.forEach(function(ev) { %>
+        <div class="event-card">
+          <% if (ev.coverImageUrl) { %>
+            <div class="event-cover" style="background-image: url('<%= ev.coverImageUrl %>');"></div>
+          <% } %>
+
+          <div class="event-body">
+            <h2 class="event-title"><%= ev.title %></h2>
+
+            <p class="event-meta">
+              <span class="event-meta-dot"></span>
+              <%= ev.dateTime.toLocaleString() %> ·
+              <%= ev.location %>
+            </p>
+
+            <% if (ev.tags && ev.tags.length > 0) { %>
+              <div class="event-tags">
+                <% ev.tags.forEach(function(t) { %>
+                  <span class="tag-pill"><%= t %></span>
+                <% }) %>
+              </div>
+            <% } %>
+
+            <div class="event-actions">
+              <a href="/events/<%= ev._id %>" class="btn-link">View details</a>
+            </div>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  <% } %>
+
+  <div class="home-actions">
+    <a href="/home" class="btn-link btn-link-secondary">Back to home</a>
+    <a href="/logout" class="btn-link">Logout</a>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>
